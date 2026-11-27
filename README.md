@@ -11,14 +11,19 @@ My personal dotfiles.
   syntastic, ultisnips, clang-format, augment, etc.) with `,` as the leader
   key.
 - `dotfiles/.config/nvim/` — Neovim configuration using `lazy.nvim` for
-  plugin management. Mirrors the Vim setup with the `xoria256` colorscheme,
-  3-space indentation, and lazy-loaded equivalents of the same plugin set
+  plugin management. Mirrors the Vim setup with 3-space indentation, and
+  lazy-loaded equivalents of the same plugin set
   (NERDTree, fugitive, gitgutter, tagbar, CtrlP, fzf, ag,
   airline/bufferline, clang-format, jsonnet), plus `blink.cmp` for
   autocompletion (LSP, path, snippet, and buffer sources with the
   Tab-to-accept `super-tab` keymap preset; disabled in markdown buffers) and
   `numbers.vim` for relative
   line numbers (`<leader>n` toggles it off/on to show absolute numbers).
+  Uses the `adwaita.nvim` colorscheme with a transparent background and
+  follows the terminal's light/dark theme live: Neovim detects
+  `'background'` from the terminal and updates it on theme-change
+  notifications, and the colorscheme, airline theme (`base16` dark,
+  `papercolor` light) and highlight tweaks follow it.
   Symlink the whole directory
   to `~/.config/nvim` so the `lua/mrp/*` local modules (e.g.
   `lua/mrp/gitdiff.lua`, a fugitive-based git diff workflow exposing

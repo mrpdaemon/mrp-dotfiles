@@ -44,15 +44,45 @@ vim.opt.listchars = {
   nbsp = '␣',
 }
 
+-- Light/dark follows the terminal: Nvim sets 'background' from the terminal's
+-- color (OSC 11) and updates it live on theme-change notifications (DEC mode
+-- 2031). Never set 'background' here, that disables the auto-detection.
+local function airline_theme_for_bg()
+  return vim.o.background == "light" and "papercolor" or "base16"
+end
+
+-- A 'background' change reloads the colorscheme, which wipes custom
+-- highlights, so they're applied from a ColorScheme autocmd.
+vim.api.nvim_create_autocmd("ColorScheme", {
+  callback = function()
+    vim.cmd([[highlight Type cterm=bold gui=bold]])
+    vim.cmd([[highlight Function ctermfg=NONE guifg=NONE cterm=NONE gui=NONE]])
+    vim.cmd([[highlight ModeMsg ctermfg=NONE guifg=NONE cterm=NONE gui=NONE]])
+    vim.cmd([[highlight Conditional cterm=bold gui=bold]])
+    vim.cmd([[highlight Statement cterm=bold gui=bold]])
+    vim.cmd([[highlight Include cterm=bold gui=bold]])
+    vim.cmd([[highlight Boolean cterm=bold gui=bold]])
+    vim.cmd([[highlight Identifier cterm=bold gui=bold]])
+    vim.cmd([[highlight Macro cterm=bold gui=bold]])
+    vim.cmd([[highlight PreProc cterm=bold gui=bold]])
+    if vim.fn.exists(":AirlineTheme") == 2 then
+      vim.cmd("AirlineTheme " .. airline_theme_for_bg())
+    end
+  end,
+})
+
 -- Setup lazy.nvim
 require("lazy").setup({
   spec = {
     {
-      "vim-scripts/xoria256.vim",
+      "Mofiqul/adwaita.nvim",
       lazy = false,
       priority = 1000, -- make sure to load this before all the other start plugins
+      init = function()
+        vim.g.adwaita_transparent = true -- use Ghostty's background color
+      end,
       config = function()
-        vim.cmd([[colorscheme xoria256]])
+        vim.cmd([[colorscheme adwaita]])
       end,
     },
     {
@@ -76,7 +106,7 @@ require("lazy").setup({
         vim.g.airline_extensions_whitespace_enabled = 0 -- Disable whitespace warnings
         vim.g.airline_extensions_tagbar_enabled = 0     -- Disable tagbar integration
         vim.g.airline_section_y = ""                    -- Don't want encoding info
-        vim.g.airline_theme = "base16"                  -- Theme selection
+        vim.g.airline_theme = airline_theme_for_bg()
       end,
     },
     { "bling/vim-bufferline",
@@ -350,21 +380,6 @@ vim.api.nvim_create_autocmd("FileType", {
 -- Diagnostics
 vim.diagnostic.config({ virtual_text = true })
 vim.keymap.set('n', '<leader>d', vim.diagnostic.open_float, { desc = "Show diagnostics in float" })
-
--- Colorscheme tweaks
-vim.cmd([[highlight String ctermfg=229 guifg=#ffffaf]])
-vim.cmd([[highlight ColorColumn cterm=NONE gui=NONE ctermbg=236 guibg=#303030]])
-vim.cmd([[highlight Type cterm=bold gui=bold]])
-vim.cmd([[highlight Function ctermfg=NONE guifg=NONE cterm=NONE gui=NONE]])
-vim.cmd([[highlight ModeMsg ctermfg=NONE guifg=NONE cterm=NONE gui=NONE]])
-vim.cmd([[highlight Conditional cterm=bold gui=bold]])
-vim.cmd([[highlight Statement cterm=bold gui=bold]])
-vim.cmd([[highlight Include cterm=bold gui=bold]])
-vim.cmd([[highlight Boolean cterm=bold gui=bold]])
-vim.cmd([[highlight Identifier cterm=bold gui=bold]])
-vim.cmd([[highlight Macro cterm=bold gui=bold]])
-vim.cmd([[highlight PreProc cterm=bold gui=bold]])
-vim.cmd([[highlight LineNr ctermfg=238 guifg=#444444]])
 
 -- Easy window movements with CTRL+hjkl
 vim.keymap.set('n', '<C-J>', '<C-W>j', { silent = true })
