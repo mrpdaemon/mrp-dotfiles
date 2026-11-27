@@ -1,4 +1,5 @@
-background = 232627
 font-family = SF Mono
 font-size = 10
-theme = Adwaita Dark
+# Follows the desktop light/dark preference. The custom dark background lives
+# in themes/, since a top-level background= would override both themes.
+theme = light:Adwaita,dark:Adwaita Dark Custom

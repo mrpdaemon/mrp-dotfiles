@@ -33,7 +33,10 @@ My personal dotfiles.
   passthrough (`allow-passthrough all`) so apps like Claude Code can send
   desktop notifications to the outer terminal, even from background windows.
 - `dotfiles/.config/ghostty/config.ghostty` — Ghostty terminal configuration.
-  Adwaita Dark theme with a custom background, SF Mono at 10pt.
+  Follows the desktop light/dark preference (`Adwaita` / `Adwaita Dark
+  Custom`), SF Mono at 10pt.
+- `dotfiles/.config/ghostty/themes/Adwaita Dark Custom` — Ghostty's built-in
+  Adwaita Dark with a custom `#232627` background.
 - `scripts/setup-fedora.sh` — Fedora bootstrap script. Installs `neovim`,
   `tmux`, and `ghostty` via `dnf` (enabling the `scottames/ghostty` COPR
   first), creates the symlinks below, and appends the editor/`vi` alias lines
@@ -46,5 +49,6 @@ dotfiles into place, and configures `~/.bashrc`. The symlinks it creates are:
 
 - `~/.config/nvim` → `dotfiles/.config/nvim`
 - `~/.config/ghostty/config.ghostty` → `dotfiles/.config/ghostty/config.ghostty`
+- `~/.config/ghostty/themes` → `dotfiles/.config/ghostty/themes`
 - `~/.tmux.conf` → `dotfiles/.tmux.conf`
 - `~/.vimrc` → `dotfiles/.vimrc`

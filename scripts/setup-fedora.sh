@@ -35,6 +35,7 @@ create_symlinks() {
   echo "==> Creating symlinks"
   link "${REPO}/dotfiles/.config/nvim" "${HOME}/.config/nvim"
   link "${REPO}/dotfiles/.config/ghostty/config.ghostty" "${HOME}/.config/ghostty/config.ghostty"
+  link "${REPO}/dotfiles/.config/ghostty/themes" "${HOME}/.config/ghostty/themes"
   link "${REPO}/dotfiles/.tmux.conf" "${HOME}/.tmux.conf"
   link "${REPO}/dotfiles/.vimrc" "${HOME}/.vimrc"
 }
