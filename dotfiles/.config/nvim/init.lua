@@ -47,9 +47,6 @@ vim.opt.listchars = {
 -- Light/dark follows the terminal: Nvim sets 'background' from the terminal's
 -- color (OSC 11) and updates it live on theme-change notifications (DEC mode
 -- 2031). Never set 'background' here, that disables the auto-detection.
-local function airline_theme_for_bg()
-  return vim.o.background == "light" and "papercolor" or "base16"
-end
 
 -- A 'background' change reloads the colorscheme, which wipes custom
 -- highlights, so they're applied from a ColorScheme autocmd.
@@ -65,8 +62,12 @@ vim.api.nvim_create_autocmd("ColorScheme", {
     vim.cmd([[highlight Identifier cterm=bold gui=bold]])
     vim.cmd([[highlight Macro cterm=bold gui=bold]])
     vim.cmd([[highlight PreProc cterm=bold gui=bold]])
-    if vim.fn.exists(":AirlineTheme") == 2 then
-      vim.cmd("AirlineTheme " .. airline_theme_for_bg())
+    -- vscode's dark cursorline/colorcolumn (#222222) is darker than Ghostty's
+    -- #232627 background, so lift them slightly above it.
+    if vim.o.background == "dark" then
+      for _, group in ipairs({ "CursorLine", "ColorColumn", "CursorColumn" }) do
+        vim.api.nvim_set_hl(0, group, { bg = "#2e3133" })
+      end
     end
   end,
 })
@@ -75,14 +76,15 @@ vim.api.nvim_create_autocmd("ColorScheme", {
 require("lazy").setup({
   spec = {
     {
-      "Mofiqul/adwaita.nvim",
+      "Mofiqul/vscode.nvim",
       lazy = false,
       priority = 1000, -- make sure to load this before all the other start plugins
-      init = function()
-        vim.g.adwaita_transparent = true -- use Ghostty's background color
-      end,
       config = function()
-        vim.cmd([[colorscheme adwaita]])
+        -- Don't set `style`: vscode.nvim then sets 'background' itself,
+        -- which disables the terminal light/dark detection. Transparent keeps
+        -- Ghostty's background.
+        require("vscode").setup({ transparent = true })
+        vim.cmd([[colorscheme vscode]])
       end,
     },
     {
@@ -106,7 +108,7 @@ require("lazy").setup({
         vim.g.airline_extensions_whitespace_enabled = 0 -- Disable whitespace warnings
         vim.g.airline_extensions_tagbar_enabled = 0     -- Disable tagbar integration
         vim.g.airline_section_y = ""                    -- Don't want encoding info
-        vim.g.airline_theme = airline_theme_for_bg()
+        vim.g.airline_theme = "vscode"                  -- autoload/airline/themes/vscode.vim
       end,
     },
     { "bling/vim-bufferline",

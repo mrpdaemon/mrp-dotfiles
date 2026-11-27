@@ -19,11 +19,12 @@ My personal dotfiles.
   Tab-to-accept `super-tab` keymap preset; disabled in markdown buffers) and
   `numbers.vim` for relative
   line numbers (`<leader>n` toggles it off/on to show absolute numbers).
-  Uses the `adwaita.nvim` colorscheme with a transparent background and
+  Uses the `vscode.nvim` colorscheme with a transparent background and
   follows the terminal's light/dark theme live: Neovim detects
   `'background'` from the terminal and updates it on theme-change
-  notifications, and the colorscheme, airline theme (`base16` dark,
-  `papercolor` light) and highlight tweaks follow it.
+  notifications, and the colorscheme, airline theme and highlight tweaks
+  follow it. `autoload/airline/themes/vscode.vim` is a matching airline theme
+  (colors from vscode.nvim's lualine theme, VS Code blue in both modes).
   Symlink the whole directory
   to `~/.config/nvim` so the `lua/mrp/*` local modules (e.g.
   `lua/mrp/gitdiff.lua`, a fugitive-based git diff workflow exposing
