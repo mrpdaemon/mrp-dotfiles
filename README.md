@@ -35,7 +35,9 @@ My personal dotfiles.
   light/dark theme (`#{client_theme}`), vim-style pane navigation,
   `prefix + Tab` to jump to the last window, splits (`%`, `"`) and new
   windows (`c`) that open in the current pane's directory, an SSH-agent-forwarding
-  workaround via `~/.ssh/ssh_auth_sock`, a `prefix + u` binding to spawn
+  workaround via `~/.ssh/ssh_auth_sock` (on server start, if that symlink
+  isn't a live socket, it is pointed at the starting client's agent, e.g.
+  GNOME's `gcr-ssh-agent` on a desktop), a `prefix + u` binding to spawn
   a two-pane dev window via `~/bin/tmux-new-dev-window`, and escape-sequence
   passthrough (`allow-passthrough all`) so apps like Claude Code can send
   desktop notifications to the outer terminal, even from background windows.
