@@ -333,18 +333,56 @@ require("lazy").setup({
        end
     },
     {
-       "MeanderingProgrammer/render-markdown.nvim",
-       ft = { "markdown" },
-       dependencies = {
-         "nvim-treesitter/nvim-treesitter",
-         "nvim-tree/nvim-web-devicons",
-       },
-       keys = {
-         { "<leader>rm", "<cmd>RenderMarkdown toggle<cr>", desc = "Toggle render-markdown" },
-       },
-       opts = {
-         enabled = false,
-       },
+      "shortcuts/no-neck-pain.nvim",
+      version = "*",
+      keys = {
+        { "<leader>cc", "<cmd>NoNeckPain<cr>", desc = "Toggle no-neck-pain" },
+      },
+      opts = {
+        -- Window width, so 80 text columns plus the number and sign columns.
+        width = 86,
+      },
+    },
+    {
+      "jakewvincent/mkdnflow.nvim",
+      ft = { "markdown" },
+      opts = {
+        mappings = {
+          -- Continue lists on <CR> in insert mode (plain newline elsewhere).
+          MkdnNewListItem = { "i", "<CR>" },
+          -- Defaults clash with global <leader>f/p/n/d/a maps; move under <leader>m.
+          MkdnFoldSection = { "n", "<leader>mf" },
+          MkdnUnfoldSection = { "n", "<leader>mF" },
+          MkdnCreateLinkFromClipboard = { { "n", "v" }, "<leader>ml" },
+          MkdnUpdateNumbering = { "n", "<leader>mn" },
+          MkdnTableDeleteRow = { "n", "<leader>mdr" },
+          MkdnTableDeleteCol = { "n", "<leader>mdc" },
+          MkdnTableAlignLeft = { "n", "<leader>mal" },
+          MkdnTableAlignRight = { "n", "<leader>mar" },
+          MkdnTableAlignCenter = { "n", "<leader>mac" },
+          MkdnTableAlignDefault = { "n", "<leader>max" },
+        },
+      },
+    },
+    {
+      "iamcco/markdown-preview.nvim",
+      cmd = { "MarkdownPreview", "MarkdownPreviewStop", "MarkdownPreviewToggle" },
+      ft = { "markdown" },
+      -- Downloads the prebuilt server binary for the plugin's version.
+      build = "cd app && ./install.sh",
+      keys = {
+        { "<leader>mp", "<cmd>MarkdownPreviewToggle<cr>", ft = "markdown", desc = "Markdown preview" },
+      },
+      init = function()
+        vim.g.mkdp_filetypes = { "markdown" }
+        -- nvim runs in a toolbox with no browser; open the URL on the host.
+        vim.cmd([[
+          function! MkdpOpenOnHost(url) abort
+            call jobstart(['flatpak-spawn', '--host', 'xdg-open', a:url], {'detach': v:true})
+          endfunction
+        ]])
+        vim.g.mkdp_browserfunc = "MkdpOpenOnHost"
+      end,
     },
   },
   -- automatically check for plugin updates
@@ -376,6 +414,13 @@ vim.api.nvim_create_autocmd("FileType", {
   pattern = { "markdown" },
   callback = function()
     vim.opt_local.wrap = true
+    vim.opt_local.linebreak = true
+    vim.opt_local.breakindent = true
+    -- Indent wrapped list items to the text after the bullet (formatlistpat).
+    vim.opt_local.breakindentopt = "list:-1"
+    -- Move by screen line, but keep counts (5j) moving by real lines.
+    vim.keymap.set({ "n", "x" }, "j", "v:count == 0 ? 'gj' : 'j'", { buffer = true, expr = true, silent = true })
+    vim.keymap.set({ "n", "x" }, "k", "v:count == 0 ? 'gk' : 'k'", { buffer = true, expr = true, silent = true })
   end,
 })
 

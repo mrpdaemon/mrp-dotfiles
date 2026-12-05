@@ -19,6 +19,12 @@ My personal dotfiles.
   Tab-to-accept `super-tab` keymap preset; disabled in markdown buffers) and
   `numbers.vim` for relative
   line numbers (`<leader>n` toggles it off/on to show absolute numbers).
+  Markdown buffers soft-wrap at word boundaries with `j`/`k` moving by
+  screen line, and add `no-neck-pain.nvim` (`<leader>cc` centers an
+  80-column text window), `mkdnflow.nvim` (list continuation, links,
+  tables; its clashing `<leader>` maps moved under `<leader>m`) and
+  `markdown-preview.nvim` (`<leader>mp` opens a live preview in the host
+  browser via `flatpak-spawn`, since Neovim runs in a toolbox).
   Uses the `vscode.nvim` colorscheme with a transparent background and
   follows the terminal's light/dark theme live: Neovim detects
   `'background'` from the terminal and updates it on theme-change
