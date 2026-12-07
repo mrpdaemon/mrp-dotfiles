@@ -375,13 +375,17 @@ require("lazy").setup({
       },
       init = function()
         vim.g.mkdp_filetypes = { "markdown" }
-        -- nvim runs in a toolbox with no browser; open the URL on the host.
-        vim.cmd([[
-          function! MkdpOpenOnHost(url) abort
-            call jobstart(['flatpak-spawn', '--host', 'xdg-open', a:url], {'detach': v:true})
-          endfunction
-        ]])
-        vim.g.mkdp_browserfunc = "MkdpOpenOnHost"
+        -- The plugin opens the browser itself (open on macOS, xdg-open on Linux),
+        -- except in a toolbox, which has no browser: open the URL on the host.
+        local in_toolbox = vim.uv.fs_stat("/run/.toolboxenv") ~= nil
+        if in_toolbox and vim.fn.executable("flatpak-spawn") == 1 then
+          vim.cmd([[
+            function! MkdpOpenOnHost(url) abort
+              call jobstart(['flatpak-spawn', '--host', 'xdg-open', a:url], {'detach': v:true})
+            endfunction
+          ]])
+          vim.g.mkdp_browserfunc = "MkdpOpenOnHost"
+        end
       end,
     },
   },
