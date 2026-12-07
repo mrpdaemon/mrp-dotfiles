@@ -23,8 +23,8 @@ My personal dotfiles.
   screen line, and add `no-neck-pain.nvim` (`<leader>cc` centers an
   80-column text window), `mkdnflow.nvim` (list continuation, links,
   tables; its clashing `<leader>` maps moved under `<leader>m`) and
-  `markdown-preview.nvim` (`<leader>mp` opens a live preview in the host
-  browser via `flatpak-spawn`, since Neovim runs in a toolbox).
+  `markdown-preview.nvim` (`<leader>mp` opens a live preview in the default
+  browser; inside a toolbox it opens it on the host via `flatpak-spawn`).
   Uses the `vscode.nvim` colorscheme with a transparent background and
   follows the terminal's light/dark theme live: Neovim detects
   `'background'` from the terminal and updates it on theme-change
