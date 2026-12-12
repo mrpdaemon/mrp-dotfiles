@@ -44,7 +44,10 @@ My personal dotfiles.
   workaround via `~/.ssh/ssh_auth_sock` (on server start, if that symlink
   isn't a live socket, it is pointed at the starting client's agent, e.g.
   GNOME's `gcr-ssh-agent` on a desktop), a `prefix + u` binding to spawn
-  a two-pane dev window via `~/bin/tmux-new-dev-window`, and escape-sequence
+  a two-pane dev window via `~/bin/tmux-new-dev-window`, a `prefix + S`
+  binding that sorts the session's windows by name (ascending,
+  case-insensitive ASCII order, so bracketed names like `[home]` come first)
+  while keeping the current and last windows, and escape-sequence
   passthrough (`allow-passthrough all`) so apps like Claude Code can send
   desktop notifications to the outer terminal, even from background windows.
 - `dotfiles/.config/ghostty/config.ghostty` — Ghostty terminal configuration.
